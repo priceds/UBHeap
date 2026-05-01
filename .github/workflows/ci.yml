@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore UBHeap.sln --configfile NuGet.Config
+
+      - name: Build
+        run: dotnet build UBHeap.sln -c Release --no-restore -m:1
+
+      - name: Test
+        run: dotnet test tests/UBHeap.Tests/UBHeap.Tests.csproj -c Release --no-build --logger trx

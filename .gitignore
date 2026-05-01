@@ -1,0 +1,26 @@
+bin/
+obj/
+.vs/
+.vscode/
+.dotnet_cli/
+.nuget/
+artifacts/
+BenchmarkDotNet.Artifacts/
+TestResults/
+*.user
+*.nupkg
+*.snupkg
+
+# Local research/planning notes. Keep these private while the public repo stays product-focused.
+docs/PriorityQueueBeatPlan.md
+docs/PerformanceResearch.md
+docs/PaperAlignmentDesign.md
+docs/Phase1-Architecture.md
+
+# Local paper source artifacts used during implementation notes.
+paper.tar
+00README.json
+main.tex
+refs.bib
+zotero.bib
+eulogo.pdf
